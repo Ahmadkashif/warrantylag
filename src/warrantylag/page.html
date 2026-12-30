@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>warrantylag</title>
+<style>
+:root{--ink:#14211d;--soft:#52635d;--line:#d5ddda;--exp:#0f766e;--band:#d3e8e4;--flag:#c2410c;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Liberation Sans",Arial,Helvetica,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.06;letter-spacing:-.025em;margin:0 0 14px;max-width:17em}
+h2{font-size:21px;margin:52px 0 4px}
+p{margin:0 0 14px;max-width:43em;color:var(--soft)}
+label{display:block;margin:26px 0 6px;font-weight:700}
+select{font:inherit;color:inherit;background:#fff;border:1px solid var(--ink);border-radius:3px;padding:9px 10px;max-width:100%;min-height:44px}
+select:focus-visible,svg:focus-visible{outline:3px solid var(--exp);outline-offset:2px}
+#verdict{margin:18px 0 8px;font-size:19px;color:var(--ink);max-width:36em}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--soft);margin:0 0 6px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.k{width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.k.f{background:var(--flag);border-radius:0;transform:rotate(45deg)}.k.e{height:3px;width:18px;border-radius:0;background:var(--exp)}.k.b{border-radius:0;width:18px;background:var(--band)}
+.k.a{background:#fff;border:2px solid var(--ink)}
+.box{position:relative}svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg text{font-size:13px;fill:var(--soft);font-family:inherit}
+#tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--ink);border-radius:3px;padding:7px 10px;font-size:14px;line-height:1.4;white-space:nowrap;display:none}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 0 7px 12px;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{color:var(--soft);vertical-align:bottom}
+.wide{overflow-x:auto}details{margin-top:12px}summary{cursor:pointer;padding:8px 0}
+.us td{font-weight:700}footer{margin-top:52px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--soft)}
+</style></head><body><main>
+<h1>When does a maker start paying for more repairs than its sales explain?</h1>
+<p>Vehicles sold in one quarter come back for warranty work in later ones. warrantylag works out what a quarter of repairs should cost from the sales before it, and points at quarters that cost much more or less.</p>
+<label for="pick">Maker</label><select id="pick"></select>
+<div id="verdict" aria-live="polite"></div>
+<div class="key"><span><i class="k"></i>Paid, as usual</span><span><i class="k f"></i>Paid, breaks the pattern</span><span><i class="k e"></i>Expected</span><span><i class="k b"></i>Usual range, 4 in 5 quarters</span></div>
+<div class="box"><svg id="chart" role="img" tabindex="0"></svg><div id="tip"></div></div>
+<details><summary>Show these numbers as a table</summary><div class="wide"><table id="numbers"></table></div></details>
+<h2>How far off is it on real filings?</h2>
+<p id="lead"></p>
+<div class="wide"><table id="methods"></table></div>
+<h2>Miss by maker</h2>
+<div class="key"><span><i class="k" style="background:var(--exp)"></i>warrantylag</span><span><i class="k a"></i>Average of last four quarters</span></div>
+<svg id="makers" role="img" aria-label="Average miss for each maker, warrantylag against the average of the last four quarters"></svg>
+<footer>Real figures come from company filings with the US Securities and Exchange Commission. A flag means a quarter differs from the pattern. It does not say why, and it is not a finding about any product. Not investment advice.</footer>
+</main><script>
+const D=/*DATA*/null,S=D.study,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const nice=n=>n.replace(/\b[A-Z]{4,}\b/g,w=>w[0]+w.slice(1).toLowerCase()).replace(/,? (Inc|INC)\.?$/,"").replace("Thor Industries","Thor Industries"),pc=(x,d=1)=>(100*x).toFixed(d)+"%",m=x=>"$"+x.toFixed(x<10?2:1)+"m";
+const sets=[{name:"Made-up maker with a planted fault",fault:D.fault,rows:D.judged.map(r=>({q:r.quarter,paid:r.paid&&r.paid/1e6,exp:r.expected/1e6,low:r.low/1e6,high:r.high/1e6,flag:r.answer||"next"}))}];
+for(const k of S.makers)sets.push({name:nice(k.maker),rows:S.test_rows.filter(r=>r.maker==k.maker).map(r=>({q:r.quarter,paid:r.paid,exp:r.expected,low:r.low,high:r.high,flag:r.flag}))});
+$("pick").innerHTML=sets.map((s,i)=>`<option value="${i}">${esc(s.name)}${i?", last eight quarters":""}</option>`).join("");
+let geo;
+function draw(){
+ const s=sets[+$("pick").value],R=s.rows,W=Math.max(320,$("chart").parentNode.clientWidth),H=W<600?300:360,L=46,B=30,T=26,n=R.length;
+ const top=1.08*Math.max(...R.flatMap(r=>[r.paid||0,r.high])),x=i=>L+(W-L-14)*(i+.5)/n,y=v=>H-B-(H-B-T)*v/top;
+ const step=[.5,1,2,5,10,20,25,50].find(v=>top/v<=5)||100;let g="";
+ for(let v=0;v<=top;v+=step)g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#d5ddda"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">$${v}m</text>`;
+ g+=`<path d="M${R.map((r,i)=>x(i)+" "+y(r.high)).join("L")}L${R.map((r,i)=>x(i)+" "+y(r.low)).reverse().join("L")}Z" fill="#d3e8e4"/>`;
+ g+=`<path d="M${R.map((r,i)=>x(i)+" "+y(r.exp)).join("L")}" fill="none" stroke="#0f766e" stroke-width="2"/>`;
+ if(s.fault){const i=R.findIndex(r=>r.q==s.fault),e=W<600;g+=`<line x1="${x(i-.5)}" x2="${x(i-.5)}" y1="${T-8}" y2="${H-B}" stroke="#14211d" stroke-dasharray="3 3"/><text x="${x(i-.5)-6}" y="${T}" text-anchor="end" style="fill:#14211d">Fault planted here</text>`}
+ R.forEach((r,i)=>{if(r.paid)g+=r.flag=="usual"?`<circle cx="${x(i)}" cy="${y(r.paid)}" r="4.5" fill="#14211d" stroke="#fff" stroke-width="1.5"/>`:`<rect x="${x(i)-5.5}" y="${y(r.paid)-5.5}" width="11" height="11" fill="#c2410c" stroke="#fff" stroke-width="1.5" transform="rotate(45 ${x(i)} ${y(r.paid)})"/>`;
+  const year=r.q.slice(0,4);if(r.q!="next"&&(i==0||R[i-1].q.slice(0,4)!=year)&&(n<12||W>600||(+year)%2==0))g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${i?"middle":"start"}">${year}</text>`});
+ g+=`<line id="cross" y1="${T}" y2="${H-B}" stroke="#14211d" visibility="hidden"/>`;
+ const c=$("chart");c.setAttribute("viewBox",`0 0 ${W} ${H}`);c.innerHTML=g;c.setAttribute("aria-label",`Warranty payments by quarter for ${s.name}. The table below has the numbers.`);geo={R,x,L,W,n,at:n-1};
+ const f=R.filter(r=>r.paid&&r.flag!="usual");
+ $("verdict").textContent=f.length?`${f.length} ${f.length>1?"quarters break":"quarter breaks"} the pattern: ${f.map(r=>`${r.q}, ${(r.paid/r.exp).toFixed(2)} times what was expected`).join("; ")}.`:"No quarter breaks the pattern.";
+ $("numbers").innerHTML=`<thead><tr><th>Quarter end</th><th>Paid</th><th>Expected</th><th>Usual range</th><th>Answer</th></tr></thead>`+R.map(r=>`<tr><td>${r.q}</td><td>${r.paid?m(r.paid):""}</td><td>${m(r.exp)}</td><td>${m(r.low)} to ${m(r.high)}</td><td>${r.flag=="next"?"forecast":r.flag}</td></tr>`).join("");
+}
+function show(i){const {R,x,W}=geo,r=R[geo.at=Math.max(0,Math.min(R.length-1,i))],t=$("tip"),c=$("cross");c.setAttribute("x1",x(geo.at));c.setAttribute("x2",x(geo.at));c.setAttribute("visibility","visible");
+ t.innerHTML=`<b>${r.q=="next"?"Next quarter":r.q}</b><br>${r.paid?`Paid ${m(r.paid)}<br>`:""}Expected ${m(r.exp)}<br>Usually ${m(r.low)} to ${m(r.high)}`;t.style.display="block";t.style.left=Math.max(0,Math.min(W-t.offsetWidth,x(geo.at)+(x(geo.at)>W/2?-t.offsetWidth-12:12)))+"px"}
+function hide(){$("tip").style.display="none";$("cross").setAttribute("visibility","hidden")}
+$("chart").onpointermove=$("chart").onpointerdown=e=>{const b=$("chart").getBoundingClientRect();show(Math.round((e.clientX-b.left-geo.L)/(geo.W-geo.L-14)*geo.n-.5))};
+$("chart").onpointerleave=hide;$("chart").onblur=hide;$("chart").onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();show(geo.at+d)}};
+const A="average of last four quarters",a=S.lead_over[A];
+$("lead").textContent=`On the last eight quarters of ${S.makers.length} makers, forecasts one quarter ahead missed by ${pc(S.error.warrantylag)} on average. The average of the last four quarters missed by ${pc(S.error[A])}. With only ${S.makers.length} makers that lead is ${a.interval[0]>0?"clear of":"not quite clear of"} chance.`;
+$("methods").innerHTML=`<thead><tr><th>Forecast</th><th>Last eight quarters (${S.test_quarters})</th><th>Earlier quarters (${S.early_quarters})</th></tr></thead>`+Object.keys(S.error).map(k=>`<tr class="${k=="warrantylag"?"us":""}"><td>${k}</td><td>${pc(S.error[k])}</td><td>${pc(S.error_early[k])}</td></tr>`).join("");
+function makers(){const E=Object.entries(S.error_by_maker).sort((p,q)=>p[1].warrantylag-q[1].warrantylag),W=Math.max(320,$("makers").parentNode.clientWidth-32),small=W<600,L=small?8:190,row=small?46:32,H=E.length*row+26,x=v=>L+8+(W-L-60)*v/.36;let g="";
+ for(const v of [0,.1,.2,.3])g+=`<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${H-24}" stroke="#d5ddda"/><text x="${x(v)}" y="${H-6}" text-anchor="middle">${100*v}%</text>`;
+ E.forEach(([k,v],i)=>{const y=i*row+(small?32:16),u=v.warrantylag,b=v[A];g+=`<text x="0" y="${small?y-14:y+4}" style="fill:#14211d;font-size:14px">${esc(nice(k))}</text><line x1="${x(u)}" x2="${x(b)}" y1="${y}" y2="${y}" stroke="#52635d" stroke-width="2"/><circle cx="${x(b)}" cy="${y}" r="5" fill="#fff" stroke="#14211d" stroke-width="2"><title>${A}: ${pc(b)}</title></circle><circle cx="${x(u)}" cy="${y}" r="6" fill="#0f766e" stroke="#fff" stroke-width="1.5"><title>warrantylag: ${pc(u)}</title></circle>`});
+ $("makers").setAttribute("viewBox",`0 0 ${W} ${H}`);$("makers").innerHTML=g}
+$("pick").onchange=draw;let w=0;function fit(){if(innerWidth!=w){w=innerWidth;draw();makers()}}addEventListener("resize",fit);fit();
+</script></body></html>
