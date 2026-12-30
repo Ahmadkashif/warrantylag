@@ -1,0 +1,983 @@
+{
+ "makers": [
+  {
+   "maker": "Brunswick Corporation",
+   "quarters": 65,
+   "first": "2010-10-02",
+   "last": "2026-10-03",
+   "largest_gap_to_filed_year": 0.0
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarters": 61,
+   "first": "2011-11-26",
+   "last": "2026-11-28",
+   "largest_gap_to_filed_year": 0.0283
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarters": 64,
+   "first": "2010-10-31",
+   "last": "2026-07-31",
+   "largest_gap_to_filed_year": 0.0023
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarters": 61,
+   "first": "2011-09-30",
+   "last": "2026-09-30",
+   "largest_gap_to_filed_year": 0.0
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarters": 67,
+   "first": "2010-03-28",
+   "last": "2026-09-30",
+   "largest_gap_to_filed_year": 0.0086
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarters": 66,
+   "first": "2010-06-30",
+   "last": "2026-09-30",
+   "largest_gap_to_filed_year": 0.0
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarters": 50,
+   "first": "2014-06-30",
+   "last": "2026-09-30",
+   "largest_gap_to_filed_year": 0.0
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarters": 39,
+   "first": "2017-04-02",
+   "last": "2026-10-04",
+   "largest_gap_to_filed_year": 0.0
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarters": 40,
+   "first": "2016-01-30",
+   "last": "2025-10-31",
+   "largest_gap_to_filed_year": 0.0
+  }
+ ],
+ "test_quarters": 72,
+ "early_quarters": 297,
+ "error": {
+  "warrantylag": 0.1096,
+  "warrantylag without sales": 0.1138,
+  "average of last four quarters": 0.1367,
+  "last quarter": 0.1271,
+  "same quarter last year": 0.1673,
+  "fixed share of sales": 0.1524
+ },
+ "error_early": {
+  "warrantylag": 0.1378,
+  "warrantylag without sales": 0.1509,
+  "average of last four quarters": 0.1657,
+  "last quarter": 0.1664,
+  "same quarter last year": 0.2177,
+  "fixed share of sales": 0.19
+ },
+ "lead_over": {
+  "average of last four quarters": {
+   "mean": 0.027,
+   "interval": [
+    -0.0029,
+    0.0716
+   ]
+  },
+  "last quarter": {
+   "mean": 0.0175,
+   "interval": [
+    -0.0017,
+    0.04
+   ]
+  },
+  "warrantylag without sales": {
+   "mean": 0.0042,
+   "interval": [
+    -0.0179,
+    0.0307
+   ]
+  }
+ },
+ "lead_over_early": {
+  "average of last four quarters": {
+   "mean": 0.0279,
+   "interval": [
+    0.0143,
+    0.0415
+   ]
+  },
+  "last quarter": {
+   "mean": 0.0286,
+   "interval": [
+    0.0099,
+    0.0497
+   ]
+  },
+  "warrantylag without sales": {
+   "mean": 0.0131,
+   "interval": [
+    0.0046,
+    0.0229
+   ]
+  }
+ },
+ "error_by_maker": {
+  "Brunswick Corporation": {
+   "warrantylag": 0.1138,
+   "average of last four quarters": 0.0973
+  },
+  "WINNEBAGO INDUSTRIES INC": {
+   "warrantylag": 0.0374,
+   "average of last four quarters": 0.044
+  },
+  "THOR Industries, Inc.": {
+   "warrantylag": 0.0587,
+   "average of last four quarters": 0.1148
+  },
+  "LCI INDUSTRIES": {
+   "warrantylag": 0.1066,
+   "average of last four quarters": 0.1194
+  },
+  "HARLEY-DAVIDSON, INC.": {
+   "warrantylag": 0.097,
+   "average of last four quarters": 0.0965
+  },
+  "Polaris Inc.": {
+   "warrantylag": 0.1558,
+   "average of last four quarters": 0.1803
+  },
+  "MALIBU BOATS, INC.": {
+   "warrantylag": 0.1629,
+   "average of last four quarters": 0.138
+  },
+  "MASTERCRAFT BOAT HOLDINGS, INC.": {
+   "warrantylag": 0.1581,
+   "average of last four quarters": 0.3354
+  },
+  "REV Group, Inc.": {
+   "warrantylag": 0.0963,
+   "average of last four quarters": 0.1043
+  }
+ },
+ "inside_80_band": 61,
+ "flags": {
+  "real": 0,
+  "real_simple": 1,
+  "planted": [
+   {
+    "jump": 1.3,
+    "caught": 10,
+    "caught_simple": 3
+   },
+   {
+    "jump": 1.5,
+    "caught": 39,
+    "caught_simple": 16
+   },
+   {
+    "jump": 2.0,
+    "caught": 72,
+    "caught_simple": 63
+   }
+  ],
+  "without_jump_high": 0,
+  "without_jump_high_simple": 0
+ },
+ "flagged_quarters": [
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2016-12-31",
+   "flag": "low",
+   "times_expected": 0.29
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2017-02-25",
+   "flag": "high",
+   "times_expected": 1.89
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2016-10-31",
+   "flag": "high",
+   "times_expected": 1.51
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2020-06-30",
+   "flag": "low",
+   "times_expected": 0.59
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2020-06-28",
+   "flag": "low",
+   "times_expected": 0.57
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2023-03-31",
+   "flag": "high",
+   "times_expected": 1.55
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2023-12-31",
+   "flag": "high",
+   "times_expected": 1.63
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2016-06-30",
+   "flag": "high",
+   "times_expected": 1.62
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2016-09-30",
+   "flag": "high",
+   "times_expected": 1.76
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2016-12-31",
+   "flag": "high",
+   "times_expected": 1.97
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2023-03-31",
+   "flag": "high",
+   "times_expected": 1.56
+  }
+ ],
+ "test_rows": [
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2024-12-31",
+   "paid": 24.3,
+   "expected": 20.76,
+   "low": 15.84,
+   "high": 27.21,
+   "average": 26.23,
+   "flag": "usual"
+  },
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2025-03-29",
+   "paid": 19.3,
+   "expected": 21.0,
+   "low": 16.05,
+   "high": 27.48,
+   "average": 25.57,
+   "flag": "usual"
+  },
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2025-06-28",
+   "paid": 23.0,
+   "expected": 20.49,
+   "low": 15.69,
+   "high": 26.75,
+   "average": 24.52,
+   "flag": "usual"
+  },
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2025-09-27",
+   "paid": 27.5,
+   "expected": 24.75,
+   "low": 18.99,
+   "high": 32.24,
+   "average": 23.82,
+   "flag": "usual"
+  },
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2025-12-31",
+   "paid": 27.1,
+   "expected": 21.02,
+   "low": 16.16,
+   "high": 27.34,
+   "average": 23.52,
+   "flag": "usual"
+  },
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2026-04-04",
+   "paid": 23.9,
+   "expected": 22.4,
+   "low": 17.22,
+   "high": 29.13,
+   "average": 24.23,
+   "flag": "usual"
+  },
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2026-07-04",
+   "paid": 25.8,
+   "expected": 24.77,
+   "low": 19.08,
+   "high": 32.14,
+   "average": 25.38,
+   "flag": "usual"
+  },
+  {
+   "maker": "Brunswick Corporation",
+   "quarter": "2026-10-03",
+   "paid": 26.4,
+   "expected": 30.1,
+   "low": 23.24,
+   "high": 38.97,
+   "average": 26.07,
+   "flag": "usual"
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2025-03-01",
+   "paid": 25.6,
+   "expected": 24.06,
+   "low": 19.34,
+   "high": 29.93,
+   "average": 26.1,
+   "flag": "usual"
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2025-05-31",
+   "paid": 24.0,
+   "expected": 25.11,
+   "low": 20.23,
+   "high": 31.18,
+   "average": 26.5,
+   "flag": "usual"
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2025-08-30",
+   "paid": 23.9,
+   "expected": 23.49,
+   "low": 18.96,
+   "high": 29.09,
+   "average": 26.25,
+   "flag": "usual"
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2025-11-29",
+   "paid": 24.6,
+   "expected": 24.41,
+   "low": 19.74,
+   "high": 30.17,
+   "average": 25.1,
+   "flag": "usual"
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2026-02-28",
+   "paid": 24.0,
+   "expected": 23.69,
+   "low": 19.2,
+   "high": 29.22,
+   "average": 24.52,
+   "flag": "usual"
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2026-05-30",
+   "paid": 23.5,
+   "expected": 24.57,
+   "low": 19.96,
+   "high": 30.26,
+   "average": 24.12,
+   "flag": "usual"
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2026-08-29",
+   "paid": 24.1,
+   "expected": 23.1,
+   "low": 18.79,
+   "high": 28.39,
+   "average": 24.0,
+   "flag": "usual"
+  },
+  {
+   "maker": "WINNEBAGO INDUSTRIES INC",
+   "quarter": "2026-11-28",
+   "paid": 25.5,
+   "expected": 23.79,
+   "low": 19.39,
+   "high": 29.18,
+   "average": 24.05,
+   "flag": "usual"
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2024-10-31",
+   "paid": 72.98,
+   "expected": 74.94,
+   "low": 65.71,
+   "high": 85.47,
+   "average": 80.77,
+   "flag": "usual"
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2025-01-31",
+   "paid": 63.77,
+   "expected": 70.16,
+   "low": 61.59,
+   "high": 79.91,
+   "average": 77.98,
+   "flag": "usual"
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2025-04-30",
+   "paid": 63.87,
+   "expected": 66.37,
+   "low": 58.29,
+   "high": 75.56,
+   "average": 73.58,
+   "flag": "usual"
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2025-07-31",
+   "paid": 56.63,
+   "expected": 64.64,
+   "low": 56.83,
+   "high": 73.51,
+   "average": 68.83,
+   "flag": "usual"
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2025-10-31",
+   "paid": 56.48,
+   "expected": 61.73,
+   "low": 54.27,
+   "high": 70.22,
+   "average": 64.31,
+   "flag": "usual"
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2026-01-31",
+   "paid": 57.65,
+   "expected": 57.38,
+   "low": 50.48,
+   "high": 65.24,
+   "average": 60.19,
+   "flag": "usual"
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2026-04-30",
+   "paid": 60.92,
+   "expected": 57.85,
+   "low": 50.94,
+   "high": 65.69,
+   "average": 58.66,
+   "flag": "usual"
+  },
+  {
+   "maker": "THOR Industries, Inc.",
+   "quarter": "2026-07-31",
+   "paid": 58.0,
+   "expected": 58.82,
+   "low": 51.84,
+   "high": 66.74,
+   "average": 57.92,
+   "flag": "usual"
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2024-12-31",
+   "paid": 16.12,
+   "expected": 15.08,
+   "low": 12.93,
+   "high": 17.58,
+   "average": 15.94,
+   "flag": "usual"
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2025-03-31",
+   "paid": 13.2,
+   "expected": 14.79,
+   "low": 12.7,
+   "high": 17.22,
+   "average": 15.23,
+   "flag": "usual"
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2025-06-30",
+   "paid": 12.15,
+   "expected": 13.7,
+   "low": 11.78,
+   "high": 15.94,
+   "average": 14.89,
+   "flag": "usual"
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2025-09-30",
+   "paid": 13.11,
+   "expected": 13.31,
+   "low": 11.45,
+   "high": 15.47,
+   "average": 14.46,
+   "flag": "usual"
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2025-12-31",
+   "paid": 16.16,
+   "expected": 14.14,
+   "low": 12.18,
+   "high": 16.41,
+   "average": 13.65,
+   "flag": "usual"
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2026-03-31",
+   "paid": 12.51,
+   "expected": 14.57,
+   "low": 12.56,
+   "high": 16.91,
+   "average": 13.65,
+   "flag": "usual"
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2026-06-30",
+   "paid": 12.62,
+   "expected": 13.35,
+   "low": 11.51,
+   "high": 15.49,
+   "average": 13.48,
+   "flag": "usual"
+  },
+  {
+   "maker": "LCI INDUSTRIES",
+   "quarter": "2026-09-30",
+   "paid": 15.93,
+   "expected": 13.1,
+   "low": 11.31,
+   "high": 15.19,
+   "average": 13.6,
+   "flag": "usual"
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2024-12-31",
+   "paid": 17.8,
+   "expected": 15.6,
+   "low": 12.79,
+   "high": 19.04,
+   "average": 17.4,
+   "flag": "usual"
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2025-03-31",
+   "paid": 13.02,
+   "expected": 12.23,
+   "low": 10.03,
+   "high": 14.9,
+   "average": 15.91,
+   "flag": "usual"
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2025-06-30",
+   "paid": 14.39,
+   "expected": 15.08,
+   "low": 12.4,
+   "high": 18.35,
+   "average": 15.73,
+   "flag": "usual"
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2025-09-30",
+   "paid": 15.97,
+   "expected": 16.26,
+   "low": 13.39,
+   "high": 19.76,
+   "average": 15.3,
+   "flag": "usual"
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2025-12-31",
+   "paid": 16.24,
+   "expected": 15.23,
+   "low": 12.56,
+   "high": 18.47,
+   "average": 15.3,
+   "flag": "usual"
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2026-03-31",
+   "paid": 15.96,
+   "expected": 11.26,
+   "low": 9.3,
+   "high": 13.63,
+   "average": 14.9,
+   "flag": "usual"
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2026-06-30",
+   "paid": 17.76,
+   "expected": 15.69,
+   "low": 12.92,
+   "high": 19.06,
+   "average": 15.64,
+   "flag": "usual"
+  },
+  {
+   "maker": "HARLEY-DAVIDSON, INC.",
+   "quarter": "2026-09-30",
+   "paid": 19.36,
+   "expected": 18.34,
+   "low": 15.12,
+   "high": 22.26,
+   "average": 16.48,
+   "flag": "usual"
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2024-12-31",
+   "paid": 45.1,
+   "expected": 43.58,
+   "low": 35.05,
+   "high": 54.2,
+   "average": 46.98,
+   "flag": "usual"
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2025-03-31",
+   "paid": 39.5,
+   "expected": 44.12,
+   "low": 35.55,
+   "high": 54.76,
+   "average": 45.92,
+   "flag": "usual"
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2025-06-30",
+   "paid": 32.6,
+   "expected": 39.07,
+   "low": 31.53,
+   "high": 48.43,
+   "average": 42.42,
+   "flag": "usual"
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2025-09-30",
+   "paid": 37.7,
+   "expected": 35.32,
+   "low": 28.51,
+   "high": 43.76,
+   "average": 40.48,
+   "flag": "usual"
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2025-12-31",
+   "paid": 53.4,
+   "expected": 37.76,
+   "low": 30.53,
+   "high": 46.69,
+   "average": 38.73,
+   "flag": "usual"
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2026-03-31",
+   "paid": 37.1,
+   "expected": 45.7,
+   "low": 36.83,
+   "high": 56.71,
+   "average": 40.8,
+   "flag": "usual"
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2026-06-30",
+   "paid": 31.2,
+   "expected": 38.91,
+   "low": 31.36,
+   "high": 48.29,
+   "average": 40.2,
+   "flag": "usual"
+  },
+  {
+   "maker": "Polaris Inc.",
+   "quarter": "2026-09-30",
+   "paid": 33.2,
+   "expected": 35.27,
+   "low": 28.42,
+   "high": 43.78,
+   "average": 39.85,
+   "flag": "usual"
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarter": "2024-12-31",
+   "paid": 6.23,
+   "expected": 5.83,
+   "low": 4.35,
+   "high": 7.81,
+   "average": 7.03,
+   "flag": "usual"
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarter": "2025-03-31",
+   "paid": 5.44,
+   "expected": 5.37,
+   "low": 4.02,
+   "high": 7.18,
+   "average": 6.68,
+   "flag": "usual"
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarter": "2025-06-30",
+   "paid": 7.83,
+   "expected": 4.8,
+   "low": 3.61,
+   "high": 6.39,
+   "average": 6.53,
+   "flag": "usual"
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarter": "2025-09-30",
+   "paid": 8.28,
+   "expected": 5.88,
+   "low": 4.39,
+   "high": 7.88,
+   "average": 6.66,
+   "flag": "usual"
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarter": "2025-12-31",
+   "paid": 7.42,
+   "expected": 6.06,
+   "low": 4.52,
+   "high": 8.13,
+   "average": 6.95,
+   "flag": "usual"
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarter": "2026-03-31",
+   "paid": 7.39,
+   "expected": 6.42,
+   "low": 4.79,
+   "high": 8.59,
+   "average": 7.24,
+   "flag": "usual"
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarter": "2026-06-30",
+   "paid": 8.74,
+   "expected": 6.95,
+   "low": 5.2,
+   "high": 9.28,
+   "average": 7.73,
+   "flag": "usual"
+  },
+  {
+   "maker": "MALIBU BOATS, INC.",
+   "quarter": "2026-09-30",
+   "paid": 9.79,
+   "expected": 9.51,
+   "low": 7.13,
+   "high": 12.69,
+   "average": 7.96,
+   "flag": "usual"
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarter": "2024-12-29",
+   "paid": 1.86,
+   "expected": 2.29,
+   "low": 1.89,
+   "high": 2.77,
+   "average": 3.16,
+   "flag": "usual"
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarter": "2025-03-30",
+   "paid": 1.71,
+   "expected": 1.88,
+   "low": 1.56,
+   "high": 2.28,
+   "average": 2.74,
+   "flag": "usual"
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarter": "2025-06-30",
+   "paid": 2.22,
+   "expected": 1.91,
+   "low": 1.58,
+   "high": 2.3,
+   "average": 2.54,
+   "flag": "usual"
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarter": "2025-09-28",
+   "paid": 2.06,
+   "expected": 1.78,
+   "low": 1.48,
+   "high": 2.15,
+   "average": 2.15,
+   "flag": "usual"
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarter": "2025-12-28",
+   "paid": 1.6,
+   "expected": 1.55,
+   "low": 1.29,
+   "high": 1.87,
+   "average": 1.96,
+   "flag": "usual"
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarter": "2026-03-29",
+   "paid": 1.37,
+   "expected": 1.49,
+   "low": 1.24,
+   "high": 1.79,
+   "average": 1.9,
+   "flag": "usual"
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarter": "2026-06-30",
+   "paid": 2.44,
+   "expected": 1.73,
+   "low": 1.45,
+   "high": 2.07,
+   "average": 1.81,
+   "flag": "usual"
+  },
+  {
+   "maker": "MASTERCRAFT BOAT HOLDINGS, INC.",
+   "quarter": "2026-10-04",
+   "paid": 2.81,
+   "expected": 2.12,
+   "low": 1.76,
+   "high": 2.56,
+   "average": 1.87,
+   "flag": "usual"
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarter": "2024-01-31",
+   "paid": 9.3,
+   "expected": 8.77,
+   "low": 6.73,
+   "high": 11.43,
+   "average": 8.4,
+   "flag": "usual"
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarter": "2024-04-30",
+   "paid": 10.7,
+   "expected": 8.85,
+   "low": 6.82,
+   "high": 11.48,
+   "average": 8.97,
+   "flag": "usual"
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarter": "2024-07-31",
+   "paid": 10.0,
+   "expected": 9.45,
+   "low": 7.29,
+   "high": 12.23,
+   "average": 9.43,
+   "flag": "usual"
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarter": "2024-10-31",
+   "paid": 10.9,
+   "expected": 9.57,
+   "low": 7.42,
+   "high": 12.35,
+   "average": 10.15,
+   "flag": "usual"
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarter": "2025-01-31",
+   "paid": 8.5,
+   "expected": 10.03,
+   "low": 7.8,
+   "high": 12.9,
+   "average": 10.22,
+   "flag": "usual"
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarter": "2025-04-30",
+   "paid": 9.2,
+   "expected": 9.22,
+   "low": 7.19,
+   "high": 11.83,
+   "average": 10.03,
+   "flag": "usual"
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarter": "2025-07-31",
+   "paid": 9.9,
+   "expected": 9.19,
+   "low": 7.2,
+   "high": 11.75,
+   "average": 9.65,
+   "flag": "usual"
+  },
+  {
+   "maker": "REV Group, Inc.",
+   "quarter": "2025-10-31",
+   "paid": 8.5,
+   "expected": 9.43,
+   "low": 7.41,
+   "high": 12.01,
+   "average": 9.62,
+   "flag": "usual"
+  }
+ ]
+}
